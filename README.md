@@ -1,0 +1,1 @@
+This is a simple python app that uses https://developer.nvidia.com/ tools to demonstrate how to prototype an application with generative AI spec coding using Claude to consume NVIDIA Nemoton models through an API.
