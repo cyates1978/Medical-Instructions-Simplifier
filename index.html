@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Instruction Simplifier</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💊 Medical Instruction Simplifier</h1>
+            <p class="subtitle">Understand your medical instructions clearly</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <label for="medical-text">Paste your medical instructions, prescription, or discharge notes:</label>
+                <textarea
+                    id="medical-text"
+                    placeholder="Example: Take 500mg amoxicillin PO TID x 7d PRN bacterial infection..."
+                    rows="8"
+                ></textarea>
+
+                <div class="controls">
+                    <div class="language-select">
+                        <label for="language">Translate to:</label>
+                        <select id="language">
+                            <option value="en">English (Simple)</option>
+                            <option value="es">Spanish (Español)</option>
+                            <option value="zh">Chinese (中文)</option>
+                            <option value="hi">Hindi (हिन्दी)</option>
+                            <option value="ar">Arabic (العربية)</option>
+                            <option value="fr">French (Français)</option>
+                            <option value="pt">Portuguese (Português)</option>
+                            <option value="ru">Russian (Русský)</option>
+                        </select>
+                    </div>
+
+                    <div class="model-select">
+                        <label for="model">AI Model:</label>
+                        <select id="model">
+                            <option value="nvidia/llama-3_3-nemotron-super-49b-v1_5">Super 49B (Best Quality)</option>
+                            <option value="nvidia/nvidia-nemotron-nano-9b-v2">Nano 9B (Faster)</option>
+                        </select>
+                    </div>
+
+                    <button id="simplify-btn" class="primary-btn">
+                        <span id="btn-text">Simplify Instructions</span>
+                        <span id="btn-loading" class="loading" style="display: none;">Processing...</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="output-section" id="output-section" style="display: none;">
+                <h2>Simplified Instructions</h2>
+                <div id="simplified-output" class="output-box"></div>
+
+                <div class="action-buttons">
+                    <button id="copy-btn" class="secondary-btn">Copy to Clipboard</button>
+                    <button id="speak-btn" class="secondary-btn">Read Aloud</button>
+                </div>
+            </div>
+
+            <div class="disclaimer">
+                <strong>⚠️ Disclaimer:</strong> This tool is for educational purposes only. Always consult your healthcare provider for medical advice. Do not change your medication without consulting your doctor.
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
